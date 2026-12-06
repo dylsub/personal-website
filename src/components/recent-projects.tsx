@@ -77,7 +77,16 @@ export function RecentProjects({ projects }: { projects: RecentProject[] }) {
                       });
                     }}
                   >
-                    {videoId ? "Demo ▶" : "Demo ↗"}
+                    {videoId || project.demoIsVideo ? "Demo ▶" : "Demo ↗"}
+                  </a>
+                )}
+                {project.clips && (
+                  <a
+                    href={project.clips}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    See Clips Here ↗
                   </a>
                 )}
               </p>

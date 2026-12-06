@@ -1,5 +1,7 @@
 import { Binder } from "@/components/binder/binder";
 import { DunkPlayer } from "@/components/dunk-player";
+import { FeaturedCarousel } from "@/components/featured-carousel";
+import { FeaturedProject } from "@/components/featured-projects";
 import { ThreeDSViewer } from "@/components/three-ds/three-ds-viewer";
 import { GamesIntro } from "@/components/games-intro";
 import { GitHubIcon } from "@/components/github-icon";
@@ -11,6 +13,7 @@ import { SectionNav } from "@/components/section-nav";
 import { WiiSection } from "@/components/wii/wii-section";
 import { about } from "@/content/about";
 import { dunks } from "@/content/dunks";
+import { featuredProjects } from "@/content/featured-projects";
 import { games } from "@/content/games";
 import { intro } from "@/content/intro";
 import { projects } from "@/content/projects";
@@ -140,6 +143,12 @@ export default function Home() {
         className="recent"
         aria-labelledby="recent-heading"
       >
+        <h2 className="recent-heading">Featured</h2>
+        <FeaturedCarousel labels={featuredProjects.map((p) => p.title)}>
+          {featuredProjects.map((project) => (
+            <FeaturedProject key={project.title} project={project} />
+          ))}
+        </FeaturedCarousel>
         <h2 id="recent-heading" className="recent-heading">
           Recent projects
         </h2>

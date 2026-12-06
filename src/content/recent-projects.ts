@@ -19,6 +19,10 @@ export type RecentProject = {
   builds?: string[];
   code?: string;
   demo?: string;
+  /** The demo is a video, though not one on YouTube that can play in place */
+  demoIsVideo?: boolean;
+  /** A page of clips the project has captured */
+  clips?: string;
 };
 
 export const recentProjects: RecentProject[] = [
@@ -99,16 +103,6 @@ export const recentProjects: RecentProject[] = [
     tag: "Blockchain",
     tools: ["Next.js", "Solidity", "Truffle", "Flask", "Express"],
     code: "https://github.com/Amitten77/OSMonetization",
-  },
-  {
-    title: "Pet Cam",
-    date: "2026-08",
-    pinned: true,
-    description:
-      "AI pet monitor for a cat and a bunny, with a custom-trained bunny detector and a live view that shuts off when people are home.",
-    tools: ["YOLO", "OpenCV", "FastAPI", "MongoDB", "Next.js", "Swift"],
-    code: "https://github.com/ashwinjain/pet-cam",
-    demo: "https://dylans-mac-mini.tail70e062.ts.net:8443/timeline",
   },
   {
     title: "Solar Telemetry",
