@@ -32,12 +32,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Solana",
       "TypeScript",
       "Next.js",
-      "React",
       "Pyth",
       "QuickNode Streams",
-      "Orca",
-      "Raydium",
-      "Meteora",
     ],
     links: [
       { label: "Visit pluribus.finance ↗", href: "https://pluribus.finance" },

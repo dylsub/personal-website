@@ -367,12 +367,14 @@ main {
   }
 }
 
-/* One project given the room of a section: its story beside a
-   screenshot, framed by a hairline */
+/* One project given the room of a section, framed by a hairline. On small
+   screens the screenshot sits on top as a short banner; on wide ones it's
+   beside the story. */
 .featured {
   display: grid;
-  gap: 2rem;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  align-content: start;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
   border: 1px solid rgb(243 239 231 / 0.12);
   border-radius: 0.75rem;
   background: rgb(243 239 231 / 0.03);
@@ -383,7 +385,7 @@ main {
   font-weight: var(--display-weight);
   font-variation-settings: var(--display-settings);
   letter-spacing: var(--display-tracking);
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-size: clamp(2.25rem, 6vw, 4.25rem);
   line-height: 0.95;
 }
 
@@ -397,7 +399,8 @@ main {
 .featured-description {
   margin: 0.75rem 0 1rem;
   max-width: 36rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.55;
   color: rgb(243 239 231 / 0.68);
 }
 
@@ -406,7 +409,7 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   font-family: var(--font-label);
   font-size: 0.8rem;
 }
@@ -434,6 +437,7 @@ main {
 
 /* The screenshot, at the app's own 3:2, framed like a browser window */
 .featured-shot {
+  order: -1;
   position: relative;
   display: block;
   aspect-ratio: 3 / 2;
@@ -459,28 +463,39 @@ main {
   }
 }
 
-/* A tall screenshot, centred at a phone-like width on small screens */
-.featured-shot[data-portrait] {
-  justify-self: center;
-  width: 100%;
-  max-width: 22rem;
-  aspect-ratio: 3 / 5;
+/* A tall screenshot, cropped to the banner around its lower part */
+.featured-shot[data-portrait] img {
+  object-position: 50% 82%;
 }
 
 @media (min-width: 56rem) {
   .featured {
     grid-template-columns: 1fr 1fr;
+    align-content: normal;
     align-items: center;
     gap: 3rem;
+  }
+
+  .featured-shot {
+    order: 0;
+  }
+
+  .featured-description {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   /* A tall screenshot takes the card's height rather than setting it, and
      its width follows from its shape */
   .featured-shot[data-portrait] {
     contain: size;
+    justify-self: center;
     height: 100%;
-    width: auto;
-    max-width: none;
+    aspect-ratio: 3 / 5;
+  }
+
+  .featured-shot[data-portrait] img {
+    object-position: center;
   }
 }
 
