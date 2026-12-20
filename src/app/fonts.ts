@@ -1,4 +1,10 @@
-import { Archivo, Nunito, Pixelify_Sans, Space_Mono } from "next/font/google";
+import {
+  Archivo,
+  Graduate,
+  Nunito,
+  Pixelify_Sans,
+  Space_Mono,
+} from "next/font/google";
 
 // Headlines (expanded) and body text.
 const archivo = Archivo({
@@ -26,6 +32,13 @@ const rounded = Nunito({
   subsets: ["latin"],
 });
 
-export const fontVariables = [archivo, spaceMono, pixel, rounded]
+// Chicago Dunkers' collegiate display face, from its own site.
+const graduate = Graduate({
+  variable: "--font-graduate",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+export const fontVariables = [archivo, spaceMono, pixel, rounded, graduate]
   .map((font) => font.variable)
   .join(" ");

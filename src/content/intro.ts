@@ -9,7 +9,25 @@ export const intro = {
     { label: "Vertical", value: "43″" },
   ],
   goal: {
-    label: "Now",
-    text: "Selected top 50 in the US for Dunkman Regionals, Nov 14",
+    label: "Latest",
+    text: "Competed at Dunkman Regionals as one of the top 50 dunkers in the US (and met Shaq)",
   },
+};
+
+/** The dunk community I co-founded, in a banner under the about section */
+export const chicagoDunkers = {
+  name: "Chicago Dunkers",
+  logo: { src: "/chicago-dunkers/logo.png", width: 839, height: 337 },
+  lede: "Building Chicago's largest dunk community.",
+  description:
+    "When I moved back to Chicago, I wanted a home for the city's dunkers. So in November 2026, I co-founded Chicago Dunkers with Mohammad Atif: a place for dunkers to train, compete, and represent the city on bigger stages.",
+  /** Each on two lines, like the site's own feature strip */
+  features: [
+    ["Monthly", "sessions"],
+    ["Free", "vert testing"],
+    ["All levels", "welcome"],
+  ],
+  url: "https://chicagodunkers.com",
+  /** Instagram handle, without the @ */
+  instagram: "chicagodunkers",
 };

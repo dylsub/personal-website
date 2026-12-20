@@ -191,6 +191,179 @@ main {
   color: var(--paper);
 }
 
+/* ---------- Chicago Dunkers ---------- */
+
+/* The dunk community I co-founded, in its own colours rather than the
+   site's: black, the Chicago flag's light blue and red stars, and the
+   collegiate Graduate face. */
+.cd {
+  --cd-blue: #1b9df8;
+  --cd-red: #e4002b;
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  max-width: 70rem;
+  margin: 0 1rem clamp(3rem, 9vh, 5.5rem);
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem)
+    clamp(1.75rem, 5vw, 3.5rem);
+  overflow: hidden;
+  border: 1px solid rgb(27 157 248 / 0.35);
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      60% 80% at 0% 0%,
+      rgb(27 157 248 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 75% at 100% 100%,
+      rgb(228 0 43 / 0.22),
+      transparent 70%
+    ),
+    #000;
+  color: #fff;
+}
+
+@media (min-width: 72rem) {
+  .cd {
+    margin-inline: auto;
+  }
+}
+
+.cd-flag {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.1rem;
+  background: linear-gradient(
+    #fff 0 18%,
+    var(--cd-blue) 18% 42%,
+    #fff 42% 58%,
+    var(--cd-blue) 58% 82%,
+    #fff 82%
+  );
+}
+
+.cd-logo {
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  /* The logo is drawn on black: screen drops the black out over the glow */
+  mix-blend-mode: screen;
+}
+
+.cd-lede {
+  font-family: var(--font-graduate);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: pretty;
+  -webkit-text-stroke: 0.03em currentColor;
+}
+
+.cd-description {
+  margin-top: 0.75rem;
+  max-width: 32rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.cd-features {
+  display: grid;
+  margin-top: 1.75rem;
+  border-block: 1px solid rgb(255 255 255 / 0.2);
+  font-family: var(--font-graduate);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cd-features li {
+  padding: 0.85rem 0;
+}
+
+.cd-features li + li {
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+@media (min-width: 40rem) {
+  .cd-features {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+
+  .cd-features li {
+    padding: 1rem 1.5rem;
+  }
+
+  .cd-features li:first-child {
+    padding-left: 0;
+  }
+
+  .cd-features li + li {
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  .cd-features span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+.cd-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.cd-cta {
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.4rem;
+  background: var(--cd-red);
+  font-family: var(--font-graduate);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.02em currentColor;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.cd-cta:hover {
+  background: #ff1a45;
+  transform: translateY(-1px);
+}
+
+.cd-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.1rem 0.6rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition: border-color 0.15s;
+}
+
+.cd-instagram:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.cd-instagram svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+@media (min-width: 64rem) {
+  .cd {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
 /* ---------- Recent projects ---------- */
 
 /* A plain two-column list: one short row per project. The top matches the

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Binder } from "@/components/binder/binder";
 import { DunkPlayer } from "@/components/dunk-player";
 import { FeaturedCarousel } from "@/components/featured-carousel";
@@ -15,7 +16,7 @@ import { about } from "@/content/about";
 import { dunks } from "@/content/dunks";
 import { featuredProjects } from "@/content/featured-projects";
 import { games } from "@/content/games";
-import { intro } from "@/content/intro";
+import { chicagoDunkers, intro } from "@/content/intro";
 import { projects } from "@/content/projects";
 import { recentProjects } from "@/content/recent-projects";
 import { site } from "@/content/site";
@@ -137,6 +138,54 @@ export default function Home() {
           stamp="'25 11 05"
         />
       </section>
+      <section
+        id="chicago-dunkers"
+        className="cd"
+        aria-labelledby="cd-heading"
+      >
+        {/* The Chicago flag's two light-blue bands, across the top */}
+        <div className="cd-flag" aria-hidden />
+        <div className="cd-brand">
+          <h2 id="cd-heading">
+            <Image
+              className="cd-logo"
+              src={chicagoDunkers.logo.src}
+              width={chicagoDunkers.logo.width}
+              height={chicagoDunkers.logo.height}
+              alt={chicagoDunkers.name}
+            />
+          </h2>
+        </div>
+        <div className="cd-pitch">
+          <p className="cd-lede">{chicagoDunkers.lede}</p>
+          <p className="cd-description">{chicagoDunkers.description}</p>
+          <ul className="cd-features">
+            {chicagoDunkers.features.map(([top, bottom]) => (
+              <li key={top}>
+                {top} <span>{bottom}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="cd-links">
+            <a
+              className="cd-cta"
+              href={chicagoDunkers.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join the waitlist ↗
+            </a>
+            <a
+              className="cd-instagram"
+              href={`https://www.instagram.com/${chicagoDunkers.instagram}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <InstagramIcon />@{chicagoDunkers.instagram}
+            </a>
+          </div>
+        </div>
+      </section>
       <p className="aside">{about.aside}</p>
       <section
         id="projects"
@@ -150,7 +199,7 @@ export default function Home() {
           ))}
         </FeaturedCarousel>
         <h2 id="recent-heading" className="recent-heading">
-          Recent projects
+          Other recent projects
         </h2>
         <RecentProjects projects={newestFirst} />
       </section>
